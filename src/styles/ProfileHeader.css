@@ -1,0 +1,108 @@
+.profile-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 32px 0 28px;
+  border-bottom: 1px solid var(--border);
+  animation: fadeSlideDown 0.5s ease both;
+}
+
+.profile-header__avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.profile-header__avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 2px solid var(--border-bright);
+  display: block;
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.profile-header__avatar-wrap:hover .profile-header__avatar {
+  border-color: var(--accent);
+  transform: scale(1.04);
+}
+
+.profile-header__avatar-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-border);
+  pointer-events: none;
+  transition: opacity 0.3s;
+  opacity: 0;
+}
+
+.profile-header__avatar-wrap:hover .profile-header__avatar-ring {
+  opacity: 1;
+}
+
+.profile-header__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-header__name {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.profile-header__username {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+  font-weight: 300;
+}
+
+.profile-header__username span {
+  color: var(--accent);
+}
+
+.profile-header__bio {
+  margin-top: 10px;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 500px;
+  line-height: 1.5;
+}
+
+.profile-header__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.profile-header__badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .profile-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .profile-header__bio { max-width: 100%; }
+  .profile-header__badges { justify-content: center; }
+}

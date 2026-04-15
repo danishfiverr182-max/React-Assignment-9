@@ -1,0 +1,129 @@
+.profile-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  animation: fadeSlideLeft 0.5s ease 0.1s both;
+}
+
+.sidebar-section {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-section:last-child {
+  border-bottom: none;
+}
+
+.sidebar-section__title {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+}
+
+.sidebar-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stat-card {
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  transition: border-color 0.2s, background 0.2s;
+  cursor: default;
+}
+
+.stat-card:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-dim);
+}
+
+.stat-card__number {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.03em;
+}
+
+.stat-card__label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.sidebar-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.meta-item svg {
+  flex-shrink: 0;
+  color: var(--text-dim);
+}
+
+.meta-item__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta-item__text a {
+  color: var(--blue);
+  font-size: 0.8rem;
+}
+
+.meta-item__text a:hover {
+  color: var(--accent);
+}
+
+.sidebar-orgs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.org-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: border-color 0.2s, color 0.2s;
+  cursor: pointer;
+}
+
+.org-badge:hover {
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+@keyframes fadeSlideLeft {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
